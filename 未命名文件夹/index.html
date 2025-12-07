@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .qq-login-container {
+            width: 380px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 40px 30px;
+            position: relative;
+        }
+        .qq-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .qq-logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #eee;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        .input-group input {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px 0 45px;
+            border: 1px solid #e5e5e5;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+        .option-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .remember-password {
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+        .remember-password input {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+            accent-color: #667eea;
+        }
+        .forget-password a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .forget-password a:hover {
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .login-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        .other-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .other-login p {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .other-login p::before,
+        .other-login p::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 1px;
+            background: #eee;
+        }
+        .other-login p::before {
+            left: 30px;
+        }
+        .other-login p::after {
+            right: 30px;
+        }
+        .icon-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        .icon-group a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            color: #666;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .icon-group a:hover {
+            background: #667eea;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        /* 适配移动端 */
+        @media (max-width: 420px) {
+            .qq-login-container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+            .other-login p::before,
+            .other-login p::after {
+                width: 60px;
+            }
+        }
+    </style>
+    <!-- 引入字体图标（用于账号密码图标） -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="qq-login-container">
+        <!-- QQ图标 -->
+        <div class="qq-logo">
+            
+        </div>
+        <!-- 账号输入框 -->
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" placeholder="QQ号码/手机号/邮箱" id="username">
+        </div>
+        <!-- 密码输入框 -->
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="密码" id="password">
+        </div>
+        <!-- 记住密码/忘记密码 -->
+        <div class="option-group">
+            <div class="remember-password">
+                <input type="checkbox" id="remember">
+                <label for="remember">记住密码</label>
+            </div>
+            <div class="forget-password">
+                <a href=" ">忘记密码？</a >
+            </div>
+        </div>
+        <!-- 登录按钮 -->
+        <button class="login-btn" onclick="login()">登录</button>
+        <!-- 注册链接 -->
+        <div class="register-link">
+            没有账号？<a href="#">立即注册</a >
+        </div>
+        <!-- 其他登录方式 -->
+        <div class="other-login">
+            <p>其他登录方式</p >
+            <div class="icon-group">
+                <a href="#"><i class="fa-brands fa-weixin"></i></a >
+                <a href="#"><i class="fa-brands fa-qq"></i></a >
+                <a href="#"><i class="fa-brands fa-weibo"></i></a >
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 登录功能（模拟）
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const remember = document.getElementById("remember").checked;
+
+            if (!username || !password) {
+                alert("请输入账号和密码！");
+                return;
+            }
+
+            // 模拟登录成功（实际项目中需对接后端接口）
+            alert(`账号：${username}\n密码：${password}\n记住密码：${remember ? "是" : "否"}\n\n登录成功！`);
+            
+            // 若勾选"记住密码"，可将账号密码存储到localStorage（实际项目需加密）
+            if (remember) {
+                localStorage.setItem("qqUsername", username);
+                localStorage.setItem("qqPassword", password);
+            } else {
+                localStorage.removeItem("qqUsername");
+                localStorage.removeItem("qqPassword");
+            }
+        }
+
+        // 页面加载时，自动填充记住的账号密码
+        window.onload = function() {
+            const savedUsername = localStorage.getItem("qqUsername");
+            const savedPassword = localStorage.getItem("qqPassword");
+            if (savedUsername && savedPassword) {
+                document.getElementById("username").value = savedUsername;
+                document.getElementById("password").value = savedPassword;
+                document.getElementById("remember").checked = true;
+            }
+        };
+    </script>
+</body>
+</html>
